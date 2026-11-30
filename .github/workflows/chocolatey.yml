@@ -1,0 +1,57 @@
+name: Chocolatey
+on:
+  push:
+    branches: [windows]
+    paths: ['packaging/chocolatey/**', '.github/workflows/chocolatey.yml']
+  workflow_dispatch:
+    inputs:
+      publish:
+        description: Submit the tested package to the Chocolatey Community Repository
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  package:
+    runs-on: windows-latest
+    defaults:
+      run:
+        working-directory: packaging/chocolatey
+    steps:
+      - uses: actions/checkout@v4
+      - name: Pack and install from the local source
+        run: |
+          choco pack mosh-windows.nuspec
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          choco install mosh-windows --source . --yes
+      - name: Verify commands and uninstall
+        run: |
+          $bin = Join-Path $env:ChocolateyInstall bin
+          foreach ($name in 'mosh', 'mosh-client', 'mosh-server') {
+            $exe = (Get-Command "$name.exe").Source
+            if ($exe -ne "$bin\$name.exe") { throw "Unexpected command path: $exe" }
+            & $exe --version
+            if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          }
+          $message = mosh.exe update
+          if ($LASTEXITCODE -or "$message" -notmatch 'choco upgrade mosh-windows') { throw "Unexpected updater response: $message" }
+          choco uninstall mosh-windows --yes
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          foreach ($name in 'mosh', 'mosh-client', 'mosh-server') {
+            if (Test-Path "$bin\$name.exe") { throw "Uninstall left the $name shim" }
+          }
+      - uses: actions/upload-artifact@v4
+        with:
+          name: mosh-windows-chocolatey
+          path: packaging/chocolatey/*.nupkg
+          if-no-files-found: error
+      - name: Submit to Chocolatey
+        if: inputs.publish && github.ref == 'refs/heads/windows'
+        env:
+          CHOCOLATEY_API_KEY: ${{ secrets.CHOCOLATEY_API_KEY }}
+        run: |
+          if (!$env:CHOCOLATEY_API_KEY) { throw 'Configure CHOCOLATEY_API_KEY in the repository secrets.' }
+          $pkg = (Get-Item *.nupkg).FullName
+          choco push $pkg --source https://push.chocolatey.org/ --api-key $env:CHOCOLATEY_API_KEY

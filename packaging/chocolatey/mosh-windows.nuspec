@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<package xmlns="http://schemas.microsoft.com/packaging/2015/06/nuspec.xsd">
+  <metadata>
+    <id>mosh-windows</id>
+    <version>0.3.0</version>
+    <title>Mosh for Windows</title>
+    <authors>Keith Winstein, the Mosh developers, Yuanpeng Li</authors>
+    <owners>Yuanpeng Li</owners>
+    <projectUrl>https://github.com/Yuanpeng-Li/mosh-windows</projectUrl>
+    <packageSourceUrl>https://github.com/Yuanpeng-Li/mosh-windows/tree/windows/packaging/chocolatey</packageSourceUrl>
+    <licenseUrl>https://github.com/Yuanpeng-Li/mosh-windows/blob/v0.3.0/COPYING</licenseUrl>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <bugTrackerUrl>https://github.com/Yuanpeng-Li/mosh-windows/issues</bugTrackerUrl>
+    <tags>mosh ssh terminal roaming cli</tags>
+    <summary>Native x64 Windows client and server for the Mosh remote terminal.</summary>
+    <description>Mosh keeps remote terminal sessions connected across network changes and sleep. This unofficial Windows port includes the mosh launcher, mosh-client and mosh-server. It requires Windows 10 version 1809 or later on x64. Connecting to a remote host requires an SSH client and a reachable Mosh server. Use choco upgrade mosh-windows to update.</description>
+    <releaseNotes>https://github.com/Yuanpeng-Li/mosh-windows/releases/tag/v0.3.0</releaseNotes>
+  </metadata>
+  <files>
+    <file src="tools\*.ps1" target="tools" />
+  </files>
+</package>
