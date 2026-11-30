@@ -36,6 +36,8 @@ Download the **x64 ZIP** from the latest release, extract it, and open PowerShel
 
 Prefer to type `mosh` from any directory? The [per-user installer](README.windows.md#install) sets up your PATH and includes an uninstaller.
 
+**Chocolatey:** The first [mosh-windows package](https://community.chocolatey.org/packages/mosh-windows/0.3.0) is awaiting community review. Once approved, install it with `choco install mosh-windows` and connect with `mosh dev@lab`.
+
 ## Try switching networks
 
 In the remote shell, print its process ID. Switch your **laptop** from Wi-Fi to a hotspot that can reach the same server. Once Mosh reconnects, run the command again. The same ID means you're still in the original shell, with its working directory and running programs.
@@ -84,7 +86,7 @@ mosh update --check
 mosh update
 ```
 
-In a portable installation, use `.\mosh.exe` in place of `mosh`. For a WinGet-managed install, use `winget upgrade --id YuanpengLi.MoshWindows --exact`.
+In a portable installation, use `.\mosh.exe` in place of `mosh`. For package manager installations, use `choco upgrade mosh-windows` or `winget upgrade --id YuanpengLi.MoshWindows --exact`.
 
 <details>
 <summary><strong>Which release file should I download?</strong></summary>

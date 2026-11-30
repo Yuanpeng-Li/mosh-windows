@@ -75,6 +75,16 @@ mosh user@host
 winget install YuanpengLi.MoshWindows
 ```
 
+### Chocolatey
+
+The first [mosh-windows package](https://community.chocolatey.org/packages/mosh-windows/0.3.0) is awaiting community review. Once approved, install it on x64 Windows from an elevated PowerShell prompt:
+
+```powershell
+choco install mosh-windows
+```
+
+Chocolatey adds `mosh`, `mosh-client` and `mosh-server` to your PATH.
+
 ### By hand
 
 Unpack the
@@ -109,9 +119,13 @@ connect to a host literally named `update`.
 
 For v0.2.0 and earlier, extract the latest ZIP or rerun the installer once
 to get the updater. For a WinGet installation,
-use `winget upgrade --id YuanpengLi.MoshWindows --exact`.
+use `winget upgrade --id YuanpengLi.MoshWindows --exact`. For a Chocolatey
+installation, use `choco upgrade mosh-windows`.
 
 ### Uninstall
+
+For a Chocolatey installation, run `choco uninstall mosh-windows`. If you
+used the per-user script installer, run the following command.
 
 ```powershell
 mosh-uninstall
