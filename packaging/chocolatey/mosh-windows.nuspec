@@ -6,6 +6,7 @@
     <title>Mosh for Windows</title>
     <authors>Keith Winstein, the Mosh developers, Yuanpeng Li</authors>
     <owners>Yuanpeng Li</owners>
+    <iconUrl>https://cdn.jsdelivr.net/gh/Yuanpeng-Li/mosh-windows@windows/docs/images/mosh-windows-icon.png</iconUrl>
     <projectUrl>https://github.com/Yuanpeng-Li/mosh-windows</projectUrl>
     <packageSourceUrl>https://github.com/Yuanpeng-Li/mosh-windows/tree/windows/packaging/chocolatey</packageSourceUrl>
     <licenseUrl>https://github.com/Yuanpeng-Li/mosh-windows/blob/v0.3.0/COPYING</licenseUrl>

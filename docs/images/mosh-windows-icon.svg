@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-label="Mosh for Windows">
+  <defs>
+    <linearGradient id="night" x2="1" y2="1">
+      <stop stop-color="#131b20"/><stop offset=".55" stop-color="#132524"/><stop offset="1" stop-color="#183335"/>
+    </linearGradient>
+    <pattern id="grid" width="16" height="16" patternUnits="userSpaceOnUse" x="8" y="8">
+      <path d="M16 0H0V16" fill="none" stroke="#79aaa0" stroke-opacity=".14"/>
+    </pattern>
+    <pattern id="phosphor" width="16" height="16" patternUnits="userSpaceOnUse">
+      <rect x="1" y="1" width="14" height="14" rx="2" fill="#c9f97b"/>
+    </pattern>
+  </defs>
+  <rect x="2" y="2" width="252" height="252" rx="44" fill="url(#night)"/>
+  <rect x="2" y="2" width="252" height="252" rx="44" fill="url(#grid)" stroke="#315052" stroke-width="4"/>
+  <path d="M36 62V36h26m132 0h26v26M36 194v26h26m132 0h26v-26" fill="none" stroke="#638079" stroke-width="5"/>
+  <!-- The banner's pixel M: 5 x 7 cells, 16 units each. -->
+  <path fill="url(#phosphor)" transform="translate(88 72)" d="M0 0h16v16h16v16h16V16h16V0h16v112H64V48H48v16H32V48H16v64H0z"/>
+</svg>
