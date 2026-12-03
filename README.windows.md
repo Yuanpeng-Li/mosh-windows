@@ -69,12 +69,6 @@ Then open a **new** terminal:
 mosh user@host
 ```
 
-### winget
-
-```powershell
-winget install YuanpengLi.MoshWindows
-```
-
 ### Chocolatey
 
 Install the [mosh-windows package](https://community.chocolatey.org/packages/mosh-windows) on x64 Windows from an elevated PowerShell prompt:
@@ -118,9 +112,8 @@ After an interrupted update, run `mosh update` again. Use `mosh -- update` to
 connect to a host literally named `update`.
 
 For v0.2.0 and earlier, extract the latest ZIP or rerun the installer once
-to get the updater. For a WinGet installation,
-use `winget upgrade --id YuanpengLi.MoshWindows --exact`. For a Chocolatey
-installation, use `choco upgrade mosh-windows`.
+to get the updater. For a Chocolatey installation, use
+`choco upgrade mosh-windows`.
 
 ### Uninstall
 
