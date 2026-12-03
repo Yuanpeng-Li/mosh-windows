@@ -77,7 +77,7 @@ winget install YuanpengLi.MoshWindows
 
 ### Chocolatey
 
-The first [mosh-windows package](https://community.chocolatey.org/packages/mosh-windows/0.3.0) is awaiting community review. Once approved, install it on x64 Windows from an elevated PowerShell prompt:
+Install the [mosh-windows package](https://community.chocolatey.org/packages/mosh-windows) on x64 Windows from an elevated PowerShell prompt:
 
 ```powershell
 choco install mosh-windows

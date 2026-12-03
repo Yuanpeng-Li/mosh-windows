@@ -3,40 +3,70 @@
 </h1>
 
 <p align="center"><strong>Keep your remote shell when your network changes.</strong><br>
-Mosh for Windows is an independently maintained port of <a href="https://mosh.org/">Mosh</a>.<br>
-Connect from PowerShell with the native client, or host a shell on your Windows PC with the native server.</p>
+A native Windows port of <a href="https://mosh.org/">Mosh</a>, the mobile shell.<br>
+Connect out from PowerShell, or host a shell on your Windows PC.</p>
 
 <p align="center">
-  <a href="https://github.com/Yuanpeng-Li/mosh-windows/releases/latest"><img alt="Download Mosh for Windows x64" src="https://img.shields.io/badge/Download-Windows%20x64%20ZIP-c9f97b?style=for-the-badge&amp;labelColor=1b302e"></a>
+  <a href="#chocolatey"><img alt="choco install mosh-windows" src="https://img.shields.io/badge/choco%20install-mosh--windows-c9f97b?style=for-the-badge&amp;logo=chocolatey&amp;logoColor=c9f97b&amp;labelColor=1b302e"></a>
+  <a href="https://github.com/Yuanpeng-Li/mosh-windows/releases/latest"><img alt="Download the Windows x64 ZIP" src="https://img.shields.io/badge/Download-Windows%20x64%20ZIP-c9f97b?style=for-the-badge&amp;labelColor=1b302e"></a>
 </p>
 
 <p align="center">
-  <a href="#quick-start">Quick start</a> &nbsp;·&nbsp;
+  <a href="https://github.com/Yuanpeng-Li/mosh-windows/releases/latest"><img alt="Latest release" src="https://img.shields.io/github/v/release/Yuanpeng-Li/mosh-windows?label=release&amp;color=315052"></a>
+  <img alt="Windows 10 1809+ and Windows 11, x64" src="https://img.shields.io/badge/Windows-10%201809%2B%20%7C%2011%20x64-315052">
+  <a href="https://github.com/Yuanpeng-Li/mosh-windows/actions/workflows/windows.yml"><img alt="Windows build and tests" src="https://github.com/Yuanpeng-Li/mosh-windows/actions/workflows/windows.yml/badge.svg?branch=windows"></a>
+  <a href="COPYING"><img alt="License: GPLv3 or later" src="https://img.shields.io/badge/license-GPLv3%2B-315052"></a>
+</p>
+
+<p align="center">
+  <a href="#install">Install</a> &nbsp;·&nbsp;
+  <a href="#connect">Connect</a> &nbsp;·&nbsp;
   <a href="README.windows.md#connecting-in">Host on Windows</a> &nbsp;·&nbsp;
   <a href="README.windows.md#troubleshooting">Troubleshooting</a> &nbsp;·&nbsp;
-  <a href="https://github.com/Yuanpeng-Li/mosh-windows/releases">Release notes</a> &nbsp;·&nbsp;
   <a href="https://github.com/Yuanpeng-Li/mosh-windows/issues/new?template=windows-bug.md">Report a Windows bug</a>
 </p>
 
-## Quick start
+## Install
 
-Download the **x64 ZIP** from the latest release, extract it, and open PowerShell in the extracted `mosh` folder. You'll need Windows 10 version 1809 or newer, or Windows 11.
+You need Windows 10 version 1809 or newer, or Windows 11, on x64. Pick one of the three ways below. Each one gives you `mosh`, `mosh-client` and `mosh-server`.
 
-**Try it on one PC.** This opens a second shell through Mosh on your own machine. Type `exit` to return.
+<h3 id="chocolatey"><img src="docs/images/install-chocolatey.svg" width="28" height="28" align="top" alt=""> Chocolatey</h3>
 
-```powershell
-.\mosh.exe --local localhost
-```
-
-**Connect to another machine.** Replace `dev@lab` with your SSH login. The host needs SSH, `mosh-server`, and an inbound UDP port in the default range **60000–61000**. SSH handles the login, then Mosh carries the terminal over encrypted UDP.
+If you already use [Chocolatey](https://chocolatey.org/install), run this in an **administrator** PowerShell. The [mosh-windows package](https://community.chocolatey.org/packages/mosh-windows) puts `mosh` on your PATH, and `choco upgrade` keeps it current.
 
 ```powershell
-.\mosh.exe dev@lab
+choco install mosh-windows
 ```
 
-Prefer to type `mosh` from any directory? The [per-user installer](README.windows.md#install) sets up your PATH and includes an uninstaller.
+<h3 id="installer"><img src="docs/images/install-script.svg" width="28" height="28" align="top" alt=""> Installer script, no admin needed</h3>
 
-**Chocolatey:** The first [mosh-windows package](https://community.chocolatey.org/packages/mosh-windows/0.3.0) is awaiting community review. Once approved, install it with `choco install mosh-windows` and connect with `mosh dev@lab`.
+Download the script, read it, then run it. It installs into `%LOCALAPPDATA%\Programs\mosh`, adds that folder to your user PATH, and includes `mosh-uninstall`.
+
+```powershell
+irm https://raw.githubusercontent.com/Yuanpeng-Li/mosh-windows/windows/scripts/install.ps1 -OutFile install.ps1
+notepad install.ps1
+.\install.ps1
+```
+
+<h3 id="portable"><img src="docs/images/install-zip.svg" width="28" height="28" align="top" alt=""> Portable ZIP</h3>
+
+Download `mosh-windows-x64-vX.Y.Z.zip` from the [latest release](https://github.com/Yuanpeng-Li/mosh-windows/releases/latest) and extract it anywhere. Open PowerShell in the extracted `mosh` folder and type `.\mosh.exe` wherever this page says `mosh`.
+
+## Connect
+
+Open a **new** PowerShell window so it picks up the updated PATH. First, check the install on this PC alone. This opens a second shell through Mosh, without SSH. Type `exit` to return.
+
+```powershell
+mosh --local localhost
+```
+
+Then connect to another machine. Replace `dev@lab` with your SSH login.
+
+```powershell
+mosh dev@lab
+```
+
+SSH handles the login, then Mosh carries the terminal over encrypted UDP. The host needs SSH, `mosh-server`, and an open inbound UDP port in the default range **60000–61000**.
 
 ## Try switching networks
 
@@ -78,15 +108,16 @@ mosh dev@lab tmux attach
 
 ## Updates
 
-The built-in updater ships with **v0.3.0 and later**. If you're on v0.2.0 or earlier, rerun the installer or extract the latest ZIP once. You can then check for new Windows releases and update the programs and scripts together. The launcher verifies the ZIP's SHA-256 before installing it.
+Update with the same tool you installed with.
 
-```powershell
-mosh --version
-mosh update --check
-mosh update
-```
+| Installed with | Check | Update |
+| --- | --- | --- |
+| Chocolatey | `choco outdated` | `choco upgrade mosh-windows` |
+| Installer script or ZIP | `mosh update --check` | `mosh update` |
 
-In a portable installation, use `.\mosh.exe` in place of `mosh`. For package manager installations, use `choco upgrade mosh-windows` or `winget upgrade --id YuanpengLi.MoshWindows --exact`.
+`mosh update` verifies the release ZIP's SHA-256, then replaces the programs and scripts together. It ships with **v0.3.0 and later**. On v0.2.0 or earlier, rerun the installer or extract the latest ZIP once to get it.
+
+To remove Mosh, run `choco uninstall mosh-windows` or `mosh-uninstall`. For the ZIP, delete the folder.
 
 <details>
 <summary><strong>Which release file should I download?</strong></summary>
@@ -108,7 +139,6 @@ The Windows port uses **MSVC, CMake, vcpkg, and ConPTY**. The tests exercise the
 
 This repository maintains the Windows client, server, installer, and updater. When preparing a release, review upstream Mosh fixes and check connections in both directions between Windows and a packaged Linux or macOS Mosh installation.
 
-[![Windows build and tests](https://github.com/Yuanpeng-Li/mosh-windows/actions/workflows/windows.yml/badge.svg?branch=windows)](https://github.com/Yuanpeng-Li/mosh-windows/actions/workflows/windows.yml)
 [Build on Windows](README.windows.md#build-it-yourself) · [CMake options](docs/cmake-build.md) · [Browse Windows issues](https://github.com/Yuanpeng-Li/mosh-windows/issues)
 
 Mosh was created by Keith Winstein and the Mosh developers. This independent fork adds native Windows support and retains the upstream GPLv3-or-later license and OpenSSL linking exception. [Upstream Mosh](https://mosh.org/) · [Source](https://github.com/mobile-shell/mosh) · [License](COPYING)
